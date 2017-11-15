@@ -1,0 +1,137 @@
+In this section, we'll cover the sample program `app_tracking` to demonstrate the key features we provide.
+
+# Features
+* The basic feature that `app_tracking` provides is our SLAM algorithm. The program can draw the trajectory of the movement of the hardware based on the feature points the cameras captured, and can perform loop closure if it arrives at the starting location.
+* `app_tracking` can also display the depth image of the scene.
+* `app_tracking` also boasts auto gain, which adapts to environment by adjusting light exposure automatically
+* `app_tracking` can save and load the trajectory map, which allows it to relocate itself upon reboot.
+* Combined with another program `guide_receiver`, `app_tracking` can also perform guidance based on the trajectory path stored in the map.
+
+# Examples
+## Preparation
+Each time when you want to execute `app_tracking`, please go to the root directory of the repo and run the following command:
+```bash
+source config_environment.sh
+```
+You need to run the above bash script once to setup environment variables for each new terminal opened.
+
+## Basic SLAM tracking
+* For basic SLAM tracking feature, execute the following command:
+    ```bash
+    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml
+    ```
+  * `-sensor_type` indicates the hardware type, currently `XP2`.
+  * `-cam_calib_path` specifies the location and name of the calibration file to be used
+
+  To see the complete list of options, use `-helpshort`.
+* After the program is started, you should see two windows pop up, and you can now walk with the cameras *facing forward*. While the window on the left displays the trajectory in red line as seen from above, the right window displays what the left camera sees, and the colorful little circles indicate the feature points captured by the algorithm.
+* With the built in auto gain feature, the program adapts to the environment and automatically adjusts brightness for optimal performance.
+* If the calibration file is no longer valid, a warning message **BAD CALIBRATION** in red will show up on the left window. You should redo the calibration.  
+![trajectory](images/sample_program_trajectory.png)
+* If the hardware has traversed to its starting point again, the program will try to perform loop closure (it may take a few seconds), as is shown below:  
+![trajectory](images/sample_program_loop_closure.png)
+
+## Saving and Loading the Map
+Another feature that `app_tracking` has is saving and loading the map as needed for relocation and providing guidance.   
+* To save the map, use the following command:
+    ```bash
+    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_save /tmp/room.pb
+    ```
+  * `-sensor_type` indicates the hardware type, currently `XP2`.
+  * `-cam_calib_path` specifies the location and name of the calibration file to be used
+  * `-pb_save` specifies where to store the map  
+
+  To see the complete list of options, use `-helpshort`.
+* Map is being recorded on the fly. Press `ESC` to quit the program when you are finished.
+
+* To load the map, use the following command:
+    ```bash
+    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_load /tmp/room.pb
+    ```
+  * `-pb_save` specifies where to load the map
+* The recorded trajectory is shown in blue line. Upon starting up, the program will try to relocate, as is shown below.
+* When the relocation is done, you should see a little red circle in the map, indicating the current location of the cameras. If you move the cameras now, the symbol will also move accordingly, but the new path will not be shown.   
+![map](images/sample_program_map.png)
+
+## Guidance
+Combining `app_tracking` and `guide_receiver`, you can use the guidance feature. While `app_tracking` plays the part in storing/loading the map as well as sending guiding messages via UDP protocol, `guide_receiver` is responsible for receiving and displaying the messages.
+* To begin with, you need to save the map via tracking, which is the same as above.
+```bash
+./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_save /tmp/room.pb
+```
+* If you need to mark some specific landmarks along the path, you can press `A`,`B`,`C`,`D`,`E`(up to 5 landmarks, used as intermediate locations for guiding) at the corresponding locations. If the same letter is pressed the second time, the program will assume that you have come to the same landmark again and try to perform loop closure. This will help the program to construct the map more accurately. (If you don't mark any locations, guiding will by default traverse the whole path)
+* When you are done recording, press `ESC` to quit the program.
+* There are two ways to use the guidance:
+  * Sending guiding messages from `app_tracking` via UDP protocol, and receiving and displaying using `guide_receiver`.
+  * Using `app_tracking` to directly control the movement of the Dilili robot desk provided by Kinco.  
+
+### Using `guide_receiver`
+* Open a new terminal, and run `guide_receiver`:
+    ```bash
+    ./guide_receiver
+    ```
+  * `guide_receiver` is the program to receive guiding message sent from app_tracking and display it on terminal.
+  * The default port `guide_receiver` listens to is 8889, with no restrictions on source IP.
+  * Guide message printed on the terminal has the following format:  
+  `guide message from [IP]: [PORT] [A, B, C]`  
+    * *A* indicates the distance from the current location to the next feature point.
+    * *B* shows the proposed direction (ranging from -180 degrees to 180 degrees, left hand side negative and right hand side positive, with 0 degree meaing going straight).
+    * *C* indiates the guiding status (0 meaning failure, 1 meaning in-process, 2 meaning stopped, 3 meaning guidance complete).
+* Execute the following command to send guiding message:
+    ```bash
+    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_load /tmp/room.pb -path_follower walk
+    ```
+    * After the program has been initiated, if no landmarks was set during recording, it will first try to relocate itself, and start sending guiding message based on the recorded path. If the recorded path was a loop, it will provide guidance endlessly.
+    * If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark to start the guidance. Upon arriving at the landmark, it would stop sending guiding messages and wait for the next landmark keypress.
+
+### Using Kinco robot desk
+Kinco dilili robot desk is a 采用双轮驱动的实验机器人平台. Guiding and movement control of the robot desk has been integrated into our sample program.
+* Connect the robot desk to PC, change the mode using the following command:
+    ```bash
+    sudo chmod a+rw /dev/ttyUSB0
+    ```
+* Start `app_tracking` using the following command:
+   ```bash
+   ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_load /tmp/room.pb -path_follower robot
+   ```
+* After the program has been initiated, if no landmarks was set during recording, it will first try to relocate itself, and start moving along the recorded path. If the recorded path was a loop, it will keep moving without stopping.
+* If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark for the robot desk to start moving. Upon arriving at the landmark, it would stop moving and wait for the next landmark keypress.
+* During the movement, the robot desk will halt if there's obstacle within 0.75 meter ahead to avoid collision. Feature tracking would also be halted to prevent drifting.
+
+## Depth View and Obstacle Detection
+Sample program `app_tracking` can also display depth view and enable obstacle detection.
+* To enable depth mode, use the following command:
+  ```bash
+  ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -show_depth
+  ```
+  `-show_depth` is a flag to turn on depth view and obstacle detection.
+
+* When running in this mode, you'll see a window displaying depth view and if the hardware senses obstacle within 1 meter, a warning message will be outputed in the terminal with distance information.  
+![depth](images/sample_program_depth.png)
+
+## Recognition
+Sample program `app_tracking` also boasts recognition features powered by Baidu Cloud(internet connection required) like OCR, object recognition, face attribute and face recognition, etc. To use these features, please go [here](https://console.bce.baidu.com) to register. Each API has quotas every day that you can try out for free.
+* After registration, you will be given three keys that will be used for calling APIs:
+  * id: your applcation id
+  * ak: your API key
+  * sk: your API secret key
+* Create a file called `keys` under `~/XP_release`, and put the above keys inside:
+
+  ```bash
+  id=xxxx
+  ak=yyyy
+  sk=zzzz
+  ```
+* To run the program with recognition features enabled, run the following command:
+
+  ```bash
+  ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml –ocr –face_attribute –face_recognition
+  ```
+  * `-ocr` flag to enable optical character recognition
+  * `-face_attribute` flag to enable face attributes
+  * `-face_recognition` flag to enable 1:N face recognition
+
+* You can enable the above recognition flags as needed. After the program starts, wait for a few seconds for initiation, then press `R` to activate enabled recognitions.
+* Face attributes and face recognition results will be displayed in a new pop-up window, whereas OCR results will be shown in terminal. ***Each pressing of `R` key will only incur one HTTP request for each API enabled. And the results will be shown after all the responses are received.***
+* Due to limited space in the window, sample program only displays partial results. To see the complete list of results and documentation for the API calls, please refer to the **Recognition** section in wiki. You can find sample usage of the above APIs in `app_tracking.cpp`.  
+![recognition](images/sample_program_recognition.png)
