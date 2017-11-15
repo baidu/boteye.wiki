@@ -1,4 +1,4 @@
-# My menu
+# Table of Contents
 * [Introduction][Home]
 * [Build][build]
 * [Calibration][Calibration]
