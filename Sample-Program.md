@@ -85,7 +85,7 @@ Combining `app_tracking` and `guide_receiver`, you can use the guidance feature.
     * If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark to start the guidance. Upon arriving at the landmark, it would stop sending guiding messages and wait for the next landmark keypress.
 
 ### Using Kinco robot desk
-Kinco dilili robot desk is a 采用双轮驱动的实验机器人平台. Guiding and movement control of the robot desk has been integrated into our sample program.
+Kinco dilili robot desk is a great experimental robot platform. Guiding and movement control of the robot desk has been integrated into our sample program.
 * Connect the robot desk to PC, change the mode using the following command:
     ```bash
     sudo chmod a+rw /dev/ttyUSB0
