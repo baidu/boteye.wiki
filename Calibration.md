@@ -39,7 +39,7 @@ After data collection, we need to preview to see if we have enough coverage.
 * The program should load the collected data and generate two coverage images for each camera as follows(the left camera coverage would be displayed first, then press any key to show the right one):  
 ![Coverage](images/calibration_coverage.png)
 * Notice the coverage of the dots indicates whether the corresponding area has been covered by QR code during data collection. *You should see the dots spread densely and evenly across all over both camera views.*
-* In case the dots in some area are not dense enough, you would see ***red square*** on that area. Now you should take 1-2 more pictures targeting that area(don't need to remove the entire folder and start over), until you see no more red squares.
+* **In case the dots in some area are not dense enough, you would see ***red square*** on that area. Now you should take 1-2 more pictures targeting that area(don't need to remove the entire folder and start over), until you see no more red squares.**
 * Press any key to quit the program.
 
 # Calibration
