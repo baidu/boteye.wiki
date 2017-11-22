@@ -13,7 +13,7 @@ The first step of calibration is data collection. As the quality of the data col
   * `-spacebar_mode` specifies that under this mode, for each pressing of the spacebar key, one set of pictures will be saved.   
 
   To see the complete list of options, use `-helpshort`.
-* Find the AprilTag image under `3rdparty/apriltag-2015-03-18/ApritTag5x7.png` and print it on a A4/letter paper. Measure the side length of one QR code and lay it on a **flat surface**. (Depending on the size of the paper, the length may vary, please measure it to the proximity of millimeters and jot it down. It should be around 3cm.）
+* Find the AprilTag image under root directory and print it on a A4/letter paper. Measure the side length of one QR code and lay it on a **flat surface**. (Depending on the size of the paper, the length may vary, please measure it to the proximity of millimeters and jot it down. It should be around 3cm.）
 * Take the sensor and collect data as follows(each pressing of spacebar collects one set of pictures):
     * **Class A**: All the QR codes are captivated in both left and right camera views. Please take at least 30 class A images.   
  ![Class A](images/calibration_class_A.png)
