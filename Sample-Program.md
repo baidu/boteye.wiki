@@ -79,7 +79,7 @@ Combining `app_tracking` and `guide_receiver`, you can use the guidance feature.
     * *C* indiates the guiding status (0 meaning failure, 1 meaning in-process, 2 meaning stopped, 3 meaning guidance complete).
 * Execute the following command to send guiding message:
     ```bash
-    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_load /tmp/room.pb -path_follower walk
+    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_load /tmp/room.pb -path_follower walk -guide_port 8889 -guide_ip 127.0.0.1
     ```
     * After the program has been initiated, if no landmarks was set during recording, it will first try to relocate itself, and start sending guiding message based on the recorded path. If the recorded path was a loop, it will provide guidance endlessly.
     * If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark to start the guidance. Upon arriving at the landmark, it would stop sending guiding messages and wait for the next landmark keypress.
