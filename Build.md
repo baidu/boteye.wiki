@@ -5,8 +5,8 @@
 
 # Dependency Installation
 * Download `3rdparty_lib_lean` according to your OS:
-  * Ubuntu 14.04(**Updated 12-26-2017**): [3rdparty_lib_lean.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_14%2F3rdparty_lib_lean_12-26-17.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2017-12-26T23%3A46%3A43Z%2F2592000%2Fhost%2Fc48c1d23d6adb1c74f1a1ce755497133de5f379a16d29f1afa12d1664a1fd440)
-  * Ubuntu 16.04(**Updated 12-26-2017**): [3rdparty_lib_lean.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_16%2F3rdparty_lib_lean_12-26-17.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2017-12-26T23%3A47%3A50Z%2F2592000%2Fhost%2Fd8c0d2e45bacb35f1f247e47c2708a908ecc89e17b98eeb1281aeb443abbf00f)
+  * Ubuntu 14.04(**Updated 12-26-2017**): [3rdparty_lib_lean.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_14%2F3rdparty_lib_lean_12-26-17.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-02-02T04%3A26%3A44Z%2F2592000%2Fhost%2F5d1d2074d259007ac0c306567c03dbeca523ff2ecb0b1c6ec6c63c4f7316116b)
+  * Ubuntu 16.04(**Updated 12-26-2017**): [3rdparty_lib_lean.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_16%2F3rdparty_lib_lean_12-26-17.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-02-02T04%3A28%3A08Z%2F2592000%2Fhost%2Fe66398e19187d2df34e70a552246b30c0b60a4b73c9ed74c047ba7577fe031dc)
 * Run the following command to install dependencies from `3rdparty_lib_lean.tar.gz`:
   ```bash
   mkdir ~/XP_release
@@ -33,9 +33,9 @@
 # Pre-built libraries
 * Download pre-built libraries according to your OS:
   * Ubuntu 14.04(Updated 12-26-2017):
-  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_14%2Flib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2017-12-26T23%3A46%3A02Z%2F2592000%2Fhost%2Fd9dd2bbb5349b94772c2927343bde88da7a676b637c16e0d0e9022dd765a6ff2)
+  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_14%2Flib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-02-02T04%3A27%3A11Z%2F2592000%2Fhost%2F6a54eda68cfbb9ae252698e0176ec4ff6d16e908b1bf6da051ce3030cb8e71f4)
   * Ubuntu 16.04(Updated 12-26-2017):
-  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_16%2Flib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2017-12-26T23%3A48%3A13Z%2F2592000%2Fhost%2F30e8cc720d8940e5aec0bf9b131c730fb4ce1a0bee4233e8342aa6e3854058c1)
+  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_16%2Flib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-02-02T04%3A28%3A29Z%2F2592000%2Fhost%2Fc9ebaf9bbff3033e3a1e7833ab1ec1d0b07031479cf42e046fdc4b0f8b7c77eb)
 * Run the following command to extract it to your root directory(make sure the entire folder is included in the root directory, not just the contents within):
   ```bash
   tar -xvf lib_x86_64.tar.gz
