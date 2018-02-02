@@ -33,9 +33,9 @@
 # Pre-built libraries
 * Download pre-built libraries according to your OS:
   * Ubuntu 14.04(Updated 12-26-2017):
-  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_14%2Flib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-02-02T04%3A27%3A11Z%2F2592000%2Fhost%2F6a54eda68cfbb9ae252698e0176ec4ff6d16e908b1bf6da051ce3030cb8e71f4)
+  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_14%2Flib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-02-02T10%3A58%3A38Z%2F2592000%2Fhost%2F4f3e663eed0bd78676f8a7aeb880c206bde17ddc9e1d2d75a7f85abaec8792b6)
   * Ubuntu 16.04(Updated 12-26-2017):
-  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_16%2Flib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-02-02T04%3A28%3A29Z%2F2592000%2Fhost%2Fc9ebaf9bbff3033e3a1e7833ab1ec1d0b07031479cf42e046fdc4b0f8b7c77eb)
+  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product%2Fubuntu_16%2Flib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-02-02T10%3A57%3A44Z%2F2592000%2Fhost%2Ff4ae488b97fd6f7623d3b2432e2bc52b68ce4fbed8c448c0bbe8ea29941afa85)
 * Run the following command to extract it to your root directory(make sure the entire folder is included in the root directory, not just the contents within):
   ```bash
   tar -xvf lib_x86_64.tar.gz
