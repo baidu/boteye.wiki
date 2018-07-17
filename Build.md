@@ -17,18 +17,6 @@
   ```bash
   sudo apt-get install libboost-all-dev
   ```
-* Install eigen-3.2.4
-  * Download eigen-3.2.4 from [here](http://bitbucket.org/eigen/eigen/get/3.2.4.tar.bz2)
-  * Go to the download folder and execute the following command:
-  ```bash
-  tar -xvjf eigen-eigen-10219c95fe65.tar.bz2
-  cd eigen-eigen-10219c95fe65/
-  mkdir build
-  cd build
-  cmake ..
-  make -j2
-  sudo make install
-  ```
 
 # Pre-built libraries
 * Download pre-built libraries according to your OS:
