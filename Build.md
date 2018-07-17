@@ -6,7 +6,7 @@
 # Dependency Installation
 * Download `3rdparty_lib_lean` according to your OS:
   * Ubuntu 14.04(**Updated 12-26-2017**): [3rdparty_lib_lean.tar.gz](http://xteam.bj.bcebos.com/Product/ubuntu_14/3rdparty_lib_lean_12-26-17.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-07-17T09%3A05%3A50Z%2F2592000%2Fhost%2Fffdf350d609fc2fe6f7e87312f6f5ae336f04439415e847a6d271347bc89f212)
-  * Ubuntu 16.04(**Updated 12-26-2017**): [3rdparty_lib_lean.tar.gz](http://xteam.bj.bcebos.com/Product/ubuntu_16/3rdparty_lib_lean_12-26-17.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-07-17T09%3A06%3A43Z%2F240%2Fhost%2F86fc4a5a236a4356e802ec7c354137106c1ef628f3ebaae51a616e00c8e82858)
+  * Ubuntu 16.04(**Updated 12-26-2017**): [3rdparty_lib_lean.tar.gz](http://xteam.bj.bcebos.com/Product/ubuntu_16/3rdparty_lib_lean_12-26-17.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-07-17T09%3A13%3A17Z%2F2592000%2Fhost%2Feffc8701766b8fb34b1279f10e95a5649ca28ee8d30cd30c857260593c3a30cc)
 * Run the following command to install dependencies from `3rdparty_lib_lean.tar.gz`:
   ```bash
   mkdir ~/XP_release
