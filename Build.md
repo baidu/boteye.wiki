@@ -15,7 +15,7 @@
   ```
 * Run the following command to install additional dependencies:
   ```bash
-  sudo apt-get install libboost-all-dev
+  sudo apt-get install libboost-all-dev libeigen3-dev
   ```
 
 # Pre-built libraries
