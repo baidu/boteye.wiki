@@ -23,7 +23,7 @@
   * Ubuntu 14.04(Updated 12-26-2017):
   [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product/ubuntu_14/lib_x86_64_171227.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-07-17T09%3A06%3A15Z%2F2592000%2Fhost%2F37ef1baa6a02128ae06618d9c8ee92622d7bcb4d437a53aacdc010cda7049386)
   * Ubuntu 16.04(Updated 12-26-2017):
-  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product/ubuntu_16/lib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-07-18T05%3A38%3A45Z%2F2592000%2Fhost%2F345d0376032340f977d7d4c1380886b9c0aaa48baa978fbed525f765c389ede9)
+  [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product/ubuntu_16/lib_x86_64.tar.gz?authorization=bce-auth-v1%2Fd5982a7be6d84c7bb39c118d0b48cab8%2F2018-07-18T05%3A42%3A54Z%2F2592000%2Fhost%2F47266950ccddf5d8b4dee2a24b5c2ef8424734b431fdcdd09998c2b460fb8720)
 * Run the following command to extract it to your root directory(make sure the entire folder is included in the root directory, not just the contents within):
   ```bash
   tar -xvf lib_x86_64.tar.gz
