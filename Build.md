@@ -13,11 +13,6 @@
   tar -xvf [3rdparty_lib_lean_mmddyyy.tar.gz] -C ~/XP_release
   source 3rdparty_lib_lean/update.sh
   ```
-* Run the following command to install additional dependencies:
-  ```bash
-  sudo apt-get install libboost-all-dev libeigen3-dev
-  ```
-
 # Pre-built libraries
 * Download pre-built libraries according to your OS:
   * Ubuntu 14.04(Updated 08-07-2018):
