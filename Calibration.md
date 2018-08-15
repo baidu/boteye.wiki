@@ -12,11 +12,11 @@ The first step of calibration is data collection. As the quality of the data col
 
 * Connect the hardware to PC, and go to the build folder to execute the following command to start the data collection:
     ```bash
-    ./xp_sensor_logger -record_path /tmp/record1 -sensor_type XP2 -calib_mode
+    ./xp_sensor_logger -record_path /tmp/record1 -sensor_type XP3 -calib_mode
     ```
     `xp_sensor_logger` is the program for data collection and verification:
   * `-record_path` indicates the location to store the data to be collected.
-  * `-sensor_type` indicates the hardware type, currently `XP2`.
+  * `-sensor_type` indicates the hardware type, currently `XP3`.
   * `-calib_mode` specifies that under this mode, for each pressing of the spacebar key, one set of pictures will be saved.   
 
   To see the complete list of options, use `-helpshort`.
