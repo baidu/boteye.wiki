@@ -35,10 +35,10 @@ You need to run the above bash script once to setup environment variables for ea
 Another feature that `app_tracking` has is saving and loading the map as needed for relocation and providing guidance.   
 * To save the map, use the following command:
     ```bash
-    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_save /tmp/room.pb
+    ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml -pb_save /tmp/room.pb
     ```
   * `-sensor_type` indicates the hardware type, currently `XP2`.
-  * `-cam_calib_path` specifies the location and name of the calibration file to be used
+  * `-calib_file` specifies the location and name of the calibration file to be used
   * `-pb_save` specifies where to store the map  
 
   To see the complete list of options, use `-helpshort`.
@@ -46,7 +46,7 @@ Another feature that `app_tracking` has is saving and loading the map as needed 
 
 * To load the map, use the following command:
     ```bash
-    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_load /tmp/room.pb
+    ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml -pb_load /tmp/room.pb
     ```
   * `-pb_save` specifies where to load the map
 * The recorded trajectory is shown in blue line. Upon starting up, the program will try to relocate, as is shown below.
@@ -57,7 +57,7 @@ Another feature that `app_tracking` has is saving and loading the map as needed 
 Combining `app_tracking` and `guide_receiver`, you can use the guidance feature. While `app_tracking` plays the part in storing/loading the map as well as sending guiding messages via UDP protocol, `guide_receiver` is responsible for receiving and displaying the messages.
 * To begin with, you need to save the map via tracking, which is the same as above.
 ```bash
-./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_save /tmp/room.pb
+./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml -pb_save /tmp/room.pb
 ```
 * If you need to mark some specific landmarks along the path, you can press `A`,`B`,`C`,`D`,`E`(up to 5 landmarks, used as intermediate locations for guiding) at the corresponding locations. If the same letter is pressed the second time, the program will assume that you have come to the same landmark again and try to perform loop closure. This will help the program to construct the map more accurately. (If you don't mark any locations, guiding will by default traverse the whole path)
 * When you are done recording, press `ESC` to quit the program.
@@ -79,7 +79,7 @@ Combining `app_tracking` and `guide_receiver`, you can use the guidance feature.
     * *C* indiates the guiding status (0 meaning failure, 1 meaning in-process, 2 meaning stopped, 3 meaning guidance complete).
 * Execute the following command to send guiding message:
     ```bash
-    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_load /tmp/room.pb -path_follower walk -guide_port 8889 -guide_ip 127.0.0.1
+    ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml -pb_load /tmp/room.pb -path_follower walk -guide_port 8889 -guide_ip 127.0.0.1
     ```
     * After the program has been initiated, if no landmarks was set during recording, it will first try to relocate itself, and start sending guiding message based on the recorded path. If the recorded path was a loop, it will provide guidance endlessly.
     * If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark to start the guidance. Upon arriving at the landmark, it would stop sending guiding messages and wait for the next landmark keypress.
@@ -92,7 +92,7 @@ Kinco dilili robot desk is a great experimental robot platform. Guiding and move
     ```
 * Start `app_tracking` using the following command:
    ```bash
-   ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -pb_load /tmp/room.pb -path_follower robot
+   ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml -pb_load /tmp/room.pb -path_follower robot
    ```
 * After the program has been initiated, if no landmarks was set during recording, it will first try to relocate itself, and start moving along the recorded path. If the recorded path was a loop, it will keep moving without stopping.
 * If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark for the robot desk to start moving. Upon arriving at the landmark, it would stop moving and wait for the next landmark keypress.
@@ -102,7 +102,7 @@ Kinco dilili robot desk is a great experimental robot platform. Guiding and move
 Sample program `app_tracking` can also display depth view and enable obstacle detection.
 * To enable depth mode, use the following command:
   ```bash
-  ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml -show_depth
+  ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml -show_depth
   ```
   `-show_depth` is a flag to turn on depth view and obstacle detection.
 
@@ -125,7 +125,7 @@ Sample program `app_tracking` also boasts recognition features powered by Baidu 
 * To run the program with recognition features enabled, run the following command:
 
   ```bash
-  ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml –ocr –face_attribute –face_recognition
+  ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml –ocr –face_attribute –face_recognition
   ```
   * `-ocr` flag to enable optical character recognition
   * `-face_attribute` flag to enable face attributes
