@@ -18,10 +18,10 @@ You need to run the above bash script once to setup environment variables for ea
 ## Basic SLAM tracking
 * For basic SLAM tracking feature, execute the following command:
     ```bash
-    ./app_tracking -sensor_type XP2 -cam_calib_path xxxxx.yaml
+    ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml
     ```
   * `-sensor_type` indicates the hardware type, currently `XP2`.
-  * `-cam_calib_path` specifies the location and name of the calibration file to be used
+  * `-calib_file` specifies the location and name of the calibration file to be used
 
   To see the complete list of options, use `-helpshort`.
 * After the program is started, you should see two windows pop up, and you can now walk with the cameras *facing forward*. While the window on the left displays the trajectory in red line as seen from above, the right window displays what the left camera sees, and the colorful little circles indicate the feature points captured by the algorithm.
