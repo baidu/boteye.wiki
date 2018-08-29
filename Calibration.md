@@ -94,3 +94,6 @@ After the calibration file has been generated, you need to verify if it's valid.
 * If the score is acceptable, open the calibration file(/tmp/calib.yaml in the above example), copy the section starting from `"Camera":`(below `angv_noise_var`) till the end of the file, and paste it to overwrite the corresponding section of the original calibration file. **Note: yaml files are strict in formatting. Make sure to align the content as it was.**  
 ![yaml](images/calibration_yaml.png)
 * Congratulations! Now you are all done for the calibration process. If the hardware is dropped or bumped and the performance is poor in the future, please redo the calibration.
+
+# Video
+https://v.youku.com/v_show/id_XMzgwMDg1NDU5Mg==.html?spm=a2h0k.11417342.soresults.dtitle
