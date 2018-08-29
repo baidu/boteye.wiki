@@ -96,4 +96,5 @@ After the calibration file has been generated, you need to verify if it's valid.
 * Congratulations! Now you are all done for the calibration process. If the hardware is dropped or bumped and the performance is poor in the future, please redo the calibration.
 
 # Video
+We also provide a video that records all the process of stereo camera calibration, available on youku and QIY(coming soon)
 [calibration video, youku](https://v.youku.com/v_show/id_XMzgwMDg1NDU5Mg==.html?spm=a2h0k.11417342.soresults.dtitle)
