@@ -99,3 +99,4 @@ After the calibration file has been generated, you need to verify if it's valid.
 We also provide a video that records all the process of stereo camera calibration, it's available both on youku and QIY(coming soon)
 
 * [calibration video, youku](https://v.youku.com/v_show/id_XMzgwMDg1NDU5Mg==.html?spm=a2h0k.11417342.soresults.dtitle)
+* [calibration video, QIY](http://www.iqiyi.com/w_19s0u7se2l.html)
