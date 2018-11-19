@@ -15,9 +15,9 @@
   ```
 # Pre-built libraries
 * Download pre-built libraries according to your OS:
-  * Ubuntu 14.04(Updated 11-19-2018):
+  * Ubuntu 14.04(**Updated 11-19-2018**):
   [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product/ubuntu_14/lib_x86_64.tar.gz?authorization=bce-auth-v1/d5982a7be6d84c7bb39c118d0b48cab8/2018-11-19T10:38:51Z/-1/host/ea2da691c4242ba38955ee94f1bcd23103f33556dd6c3e663ee7425998a3100d)
-  * Ubuntu 16.04(Updated 11-19-2018):
+  * Ubuntu 16.04(**Updated 11-19-2018**):
   [lib_x86_64.tar.gz](http://xteam.bj.bcebos.com/Product/ubuntu_16/lib_x86_64.tar.gz?authorization=bce-auth-v1/d5982a7be6d84c7bb39c118d0b48cab8/2018-11-19T10:41:05Z/-1/host/5b5276e9165a85f9d689e1e2eb121eae5cdbe063429eff4a463dd28c121d13b5)
 * Run the following command to extract it to your root directory(make sure the entire folder is included in the root directory, not just the contents within):
   ```bash
