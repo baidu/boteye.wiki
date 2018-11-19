@@ -1,6 +1,6 @@
 # Platform Requirement
 * x86_64(**32 bits not supported**) or ARM(if you need ARM version, please contact us)
-* OS: Ubuntu 14.04 or Ubuntu 16.04 (**Virtual machine not supported**)
+* OS: Ubuntu 14.04(**Will be dropped in the next release**) or Ubuntu 16.04 (**Virtual machine not supported**)
 * CPU: **Intel core i5(4000+ series), Intel core i7(4000+ series)**
 
 # Dependency Installation
