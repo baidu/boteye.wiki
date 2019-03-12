@@ -64,17 +64,35 @@ After recording a map, we can re-use it for navigation.
   ```
 * There will be a `navigation` folder generated at the record_path, i.e., `/tmp/rec_data/navigation`
 
-## Guidance **(DEPRECATED SOON)**
-Combining `app_tracking` and `guide_receiver`, you can use the guidance feature. While `app_tracking` plays the part in storing/loading the map as well as sending guiding messages via UDP protocol, `guide_receiver` is responsible for receiving and displaying the messages.
+## Navigation
+* See detailed instructions [here](http://ai.baidu.com/docs#/Roboticvision_Sample-Program/5f0d0a8e)
 * To begin with, you need to record the map.
-* If you need to mark some specific landmarks along the path, you can press `A`,`B`,`C`,`D`,`E`(up to 5 landmarks, used as intermediate locations for guiding) at the corresponding locations. ~~If the same letter is pressed the second time, the program will assume that you have come to the same landmark again and try to perform loop closure. This will help the program to construct the map more accurately. (If you don't mark any locations, guiding will by default traverse the whole path)~~
-* When you are done recording, press `ESC` to quit the `app_tracking`.
-* Generate the navigation folder as the Pre-Navigation Step above.
+* If you need to mark some specific point of interests (POI) along the path, you can press `A`,`B`,`C`,`D`,`E`(up to 5 POIs, used as intermediate locations for guiding) at the corresponding locations. ~~If the same letter is pressed the second time, the program will assume that you have come to the same landmark again and try to perform loop closure. This will help the program to construct the map more accurately. (If you don't mark any locations, guiding will by default traverse the whole path)~~
+* When you are done recording, press `ESC` to quit the `app_tracking`.  Wait until the loop closing (if any) as it takes a while to process.
+* Generate the navigation folder as in the Pre-Navigation Step above.
 * There are two ways to use the guidance:
-  * Sending guiding messages from `app_tracking` via UDP protocol, and receiving and displaying using `guide_receiver`.
-  * Using `app_tracking` to directly control the movement of the Dilili robot desk provided by Kinco.  
+  * Using `app_tracking` to directly control the movement of the robot.  An implementation of a virtual class `Actuator` is required for each different robot platform.  We provide an example actuator for Dilili robot desk (manufactured by Kinco).
+  * Sending guiding messages from `app_tracking` via UDP protocol, and receiving and displaying using `guide_receiver` (deprecated soon).
 
-### Using `guide_receiver` **(DEPRECATED SOON)**
+### Using Kinco robot desk
+Kinco dilili robot desk is a great experimental robot platform. Guiding and movement control of the robot desk has been integrated into our sample program.  Please refer to [here](http://ai.baidu.com/docs#/Roboticvision_Sample-Program/5f0d0a8e) for more details.
+* Connect the robot desk to PC, change the mode using the following command:
+    
+    ```bash
+    sudo chmod a+rw /dev/ttyUSB0
+    ```
+* Start `app_tracking` using the following command:
+   
+   ```bash
+   # In the example above, $navigation_folder = /tmp/rec_data/navigation
+   ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml --navigation_folder=$navigation_folder \
+   --navi_config=${MASTER_DIR}/XP/config/navigation_param.yaml
+   ```
+* ~~After the program has started, if no landmarks was set during recording, it will first try to relocate itself, and start moving along the recorded path. If the recorded path was a loop, it will keep moving without stopping.~~
+* ~~If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark for the robot desk to start moving. Upon arriving at the landmark, it would stop moving and wait for the next landmark keypress.~~
+* ~~During the movement, the robot desk will stop if there's obstacle within 0.75 meter ahead to avoid collision. Feature tracking would also be halted to prevent drifting.~~
+
+### Using `guide_receiver` **(DEPRECATED)**
 * Open a new terminal, and run `guide_receiver`:
     ```bash
     ./guide_receiver
@@ -92,20 +110,6 @@ Combining `app_tracking` and `guide_receiver`, you can use the guidance feature.
     ```
     * After the program has been initiated, if no landmarks was set during recording, it will first try to relocate itself, and start sending guiding message based on the recorded path. If the recorded path was a loop, it will provide guidance endlessly.
     * If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark to start the guidance. Upon arriving at the landmark, it would stop sending guiding messages and wait for the next landmark keypress.
-
-### Using Kinco robot desk
-Kinco dilili robot desk is a great experimental robot platform. Guiding and movement control of the robot desk has been integrated into our sample program.
-* Connect the robot desk to PC, change the mode using the following command:
-    ```bash
-    sudo chmod a+rw /dev/ttyUSB0
-    ```
-* Start `app_tracking` using the following command:
-   ```bash
-   ./app_tracking -sensor_type XP2 -calib_file xxxxx.yaml -pb_load /tmp/room.pb -path_follower robot
-   ```
-* After the program has been initiated, if no landmarks was set during recording, it will first try to relocate itself, and start moving along the recorded path. If the recorded path was a loop, it will keep moving without stopping.
-* If you happen to set landmarks during map recording, after the program has been initiated, you need to first press the letter for the corresponding landmark for the robot desk to start moving. Upon arriving at the landmark, it would stop moving and wait for the next landmark keypress.
-* During the movement, the robot desk will stop if there's obstacle within 0.75 meter ahead to avoid collision. Feature tracking would also be halted to prevent drifting.
 
 ## Depth View and Obstacle Detection
 Sample program `app_tracking` can also display depth view and enable obstacle detection.
