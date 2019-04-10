@@ -12,7 +12,7 @@
   source 3rdparty_lib_lean/update.sh
   ```
 # Boteye libraries
-* Download pre-built libraries according to your OS [here](http://xteam.bj.bcebos.com/Product/ubuntu_16/lib_x86_64.tar.gz):
+* Download pre-built libraries [here](http://xteam.bj.bcebos.com/Product/ubuntu_16/lib_x86_64.tar.gz):
 * Run the following command to extract it to your root directory(make sure the entire folder is included in the root directory, not just the contents within):
   ```bash
   tar -xvf lib_x86_64.tar.gz
