@@ -4,7 +4,7 @@
 * CPU: **Intel core i5(4000+ series), Intel core i7(4000+ series)**
 
 # Dependency Installation
-* Download `3rdparty_lib_lean` according to your OS [here](https://ai.baidu.com/sdk#roboticvision).
+* Download `3rdparty_lib_lean` [here](https://ai.baidu.com/sdk#roboticvision).
 * Run the following command to install dependencies from `3rdparty_lib_lean.tar.gz`:
   ```bash
   mkdir ~/XP_release
